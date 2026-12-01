@@ -3,11 +3,14 @@
 namespace Tests\Feature;
 
 use App\Enums\RoleName;
+use App\Enums\TreeCondition;
+use App\Enums\TreeStatus;
+use App\Enums\VerificationStatus;
 use App\Filament\Resources\CampusAreas\Pages\ListCampusAreas;
 use App\Filament\Resources\TreePhotos\Pages\ListTreePhotos;
-use App\Filament\Resources\TreeSurveyPoints\Pages\ListTreeSurveyPoints;
 use App\Filament\Resources\Trees\Pages\CreateTree;
 use App\Filament\Resources\Trees\Pages\ListTrees;
+use App\Filament\Resources\TreeSurveyPoints\Pages\ListTreeSurveyPoints;
 use App\Filament\Resources\Users\Pages\ListUsers;
 use App\Filament\Widgets\InventoryOverview;
 use App\Models\Tree;
@@ -56,6 +59,37 @@ class AdministrationResourcesTest extends TestCase
             ->assertSee('Tree identity')
             ->assertSee('Measurements and condition')
             ->assertSee('Verification and publication');
+    }
+
+    public function test_tree_inventory_table_renders_every_condition_status_and_verification_state(): void
+    {
+        $administrator = User::factory()->create();
+        $administrator->assignRole(RoleName::Administrator->value);
+        $this->actingAs($administrator);
+
+        foreach (TreeCondition::cases() as $condition) {
+            Tree::factory()->create(['current_condition' => $condition]);
+        }
+
+        foreach (VerificationStatus::cases() as $verificationStatus) {
+            Tree::factory()->create(['verification_status' => $verificationStatus]);
+        }
+
+        foreach (TreeStatus::cases() as $status) {
+            Tree::factory()->create(['status' => $status]);
+        }
+
+        Livewire::test(ListTrees::class)
+            ->loadTable()
+            ->set('tableRecordsPerPage', 50)
+            ->assertOk()
+            ->assertCanSeeTableRecords(Tree::query()->get())
+            ->sortTable('tree_code')
+            ->assertOk()
+            ->sortTable('current_condition')
+            ->assertOk()
+            ->sortTable('verification_status')
+            ->assertOk();
     }
 
     public function test_only_one_photo_is_primary_for_a_tree(): void

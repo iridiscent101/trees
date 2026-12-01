@@ -23,7 +23,8 @@ class CheckDeploymentReadiness extends Command
             'Public storage linked' => file_exists(public_path('storage')),
             'Production mailer configured' => config('mail.default') !== 'log',
             'Persistent queue configured' => config('queue.default') !== 'sync',
-            'Persistent cache configured' => config('cache.default') !== 'array',
+            'Shared cache configured' => $this->isSharedStore(config('cache.default')),
+            'Shared session store configured' => $this->isSharedStore(config('session.driver')),
             'Database connection available' => $this->databaseIsAvailable(),
             'All database migrations applied' => $this->allMigrationsAreApplied($migrator),
         ];
@@ -42,6 +43,18 @@ class CheckDeploymentReadiness extends Command
         $this->info('All application-level deployment checks passed.');
 
         return self::SUCCESS;
+    }
+
+    /**
+     * Determine whether a cache or session store survives across server instances.
+     *
+     * The deployed container runs on ephemeral, per-instance storage, so a driver
+     * backed by the local filesystem or process memory loses data between
+     * requests served by different instances.
+     */
+    private function isSharedStore(?string $driver): bool
+    {
+        return ! in_array($driver, ['array', 'file', null], true);
     }
 
     private function databaseIsAvailable(): bool
