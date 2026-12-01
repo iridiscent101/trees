@@ -28,6 +28,14 @@ class TreeDemoSeeder extends Seeder
             ['T-0008', 'Terminalia catappa', 'OPEN', 'Open Field', 16.4800300, 121.1409200, 'healthy', false],
         ];
 
+        $treeDetails = [
+            'T-0001' => [
+                'nearby_landmark' => 'Beside the College of Forestry main entrance',
+                'public_notes' => 'One of the oldest narra on campus and a landmark for the College of Forestry. Students gather under its canopy between classes, and it flowers heavily at the start of the rainy season.',
+                'internal_remarks' => 'Roots are lifting the footpath on the north side. Grounds maintenance has been asked to assess the paving before the next semester.',
+            ],
+        ];
+
         foreach ($rows as [$code,$scientific,$areaCode,$location,$lat,$lng,$condition,$featured]) {
             $tree = Tree::updateOrCreate(['tree_code' => $code], [
                 'species_id' => Species::where('scientific_name', $scientific)->value('id'),
@@ -36,7 +44,7 @@ class TreeDemoSeeder extends Seeder
                 'current_condition' => $condition, 'status' => 'existing', 'verification_status' => 'verified',
                 'recorded_by' => $admin?->id, 'verified_by' => $admin?->id, 'verified_at' => now(),
                 'published_at' => now(), 'is_featured' => $featured,
-            ]);
+            ] + ($treeDetails[$code] ?? []));
 
             TreeMonitoring::updateOrCreate(['tree_id' => $tree->id, 'observed_at' => '2026-05-15 09:00:00'], [
                 'condition' => $condition, 'remarks' => 'Initial verified inventory observation.', 'public_notes' => 'Condition verified during the campus inventory.',
@@ -49,5 +57,28 @@ class TreeDemoSeeder extends Seeder
                 'public_url' => PublicSiteUrl::treeProfile($code), 'status' => 'active', 'generated_by' => $admin?->id, 'generated_at' => now(),
             ]);
         }
+
+        $this->seedShowcaseMonitoringHistory($admin);
+    }
+
+    /**
+     * Give the featured narra a second observation so the public profile shows a
+     * monitoring history rather than a single entry.
+     */
+    private function seedShowcaseMonitoringHistory(?User $admin): void
+    {
+        $tree = Tree::where('tree_code', 'T-0001')->first();
+
+        if (! $tree) {
+            return;
+        }
+
+        TreeMonitoring::updateOrCreate(['tree_id' => $tree->id, 'observed_at' => '2026-10-02 07:30:00'], [
+            'condition' => 'healthy',
+            'remarks' => 'Canopy dense and evenly shaped. No sign of pest damage on the lower branches.',
+            'public_notes' => 'The tree came through the rainy season in good condition and is flowering on schedule.',
+            'is_public' => true, 'verification_status' => 'verified',
+            'recorded_by' => $admin?->id, 'verified_by' => $admin?->id, 'verified_at' => now(),
+        ]);
     }
 }
