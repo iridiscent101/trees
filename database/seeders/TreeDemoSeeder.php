@@ -9,6 +9,7 @@ use App\Models\TreeMonitoring;
 use App\Models\TreeQrCode;
 use App\Models\TreeVerification;
 use App\Models\User;
+use App\Support\PublicSiteUrl;
 use Illuminate\Database\Seeder;
 
 class TreeDemoSeeder extends Seeder
@@ -45,7 +46,7 @@ class TreeDemoSeeder extends Seeder
                 'verifier_id' => $admin?->id, 'status' => 'verified', 'remarks' => 'Initial record approved for public display.', 'decided_at' => now(),
             ]);
             TreeQrCode::updateOrCreate(['tree_id' => $tree->id], [
-                'public_url' => rtrim(config('app.url'), '/').'/trees/'.$code, 'status' => 'active', 'generated_by' => $admin?->id, 'generated_at' => now(),
+                'public_url' => PublicSiteUrl::treeProfile($code), 'status' => 'active', 'generated_by' => $admin?->id, 'generated_at' => now(),
             ]);
         }
     }

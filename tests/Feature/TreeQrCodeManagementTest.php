@@ -31,6 +31,7 @@ class TreeQrCodeManagementTest extends TestCase
     public function test_authorized_user_can_generate_regenerate_and_download_tree_qr_code(): void
     {
         config()->set('app.url', 'https://trees.example.test');
+        config()->set('app.public_url', null);
         url()->forceRootUrl('https://preview.example.test');
 
         $administrator = User::factory()->create();
@@ -60,6 +61,21 @@ class TreeQrCodeManagementTest extends TestCase
         $this->assertSame(200, $response->getStatusCode());
         $this->assertSame(1, $qrCode->refresh()->print_count);
         $this->assertNotNull($qrCode->last_printed_at);
+    }
+
+    public function test_qr_code_prefers_the_configured_public_site_url(): void
+    {
+        config()->set('app.url', 'http://192.168.100.2:8000');
+        config()->set('app.public_url', 'https://trees.example.test/');
+        url()->forceRootUrl('https://preview.example.test');
+
+        $administrator = User::factory()->create();
+        $administrator->assignRole(RoleName::Administrator->value);
+        $tree = Tree::factory()->verified()->create(['tree_code' => 'T-3001']);
+
+        $qrCode = app(GenerateTreeQrCode::class)->handle($tree, $administrator);
+
+        $this->assertSame('https://trees.example.test/trees/T-3001', $qrCode->public_url);
     }
 
     public function test_qr_code_management_requires_permission(): void

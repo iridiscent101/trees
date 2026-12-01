@@ -5,6 +5,7 @@ namespace App\Actions;
 use App\Models\Tree;
 use App\Models\TreeQrCode;
 use App\Models\User;
+use App\Support\PublicSiteUrl;
 use chillerlan\QRCode\Common\EccLevel;
 use chillerlan\QRCode\Output\QRMarkupSVG;
 use chillerlan\QRCode\QRCode;
@@ -26,7 +27,7 @@ class GenerateTreeQrCode
         $version = $existingQrCode?->storage_path
             ? $existingQrCode->version + 1
             : max(1, $existingQrCode?->version ?? 1);
-        $publicUrl = rtrim(config('app.url'), '/').route('trees.show', $tree->tree_code, false);
+        $publicUrl = PublicSiteUrl::treeProfile($tree->tree_code);
         $storagePath = "tree-qr-codes/{$tree->tree_code}-v{$version}.svg";
         $svg = (new QRCode(new QROptions([
             'outputInterface' => QRMarkupSVG::class,
