@@ -1,5 +1,52 @@
 # Checkpoints
 
+## 2026-12-01 — Migrations now run on deploy
+
+### Why
+
+Trivia did not appear on the deployed site. Two causes, neither a code defect:
+PR #2 was still open, so `main` was five commits behind and that is what Vercel
+builds; and nothing in `Dockerfile.vercel`, `Caddyfile`, `vercel.json` or
+`composer.json` ran migrations on deploy. The only `artisan migrate` calls were
+in `post-create-project-cmd` and `post-root-package-install`, which fire when the
+project is scaffolded, never on a deploy.
+
+Merging alone would have half-broken the admin: the public profile would hide the
+trivia panel quietly, because Eloquent returns null for a missing attribute, but
+saving a species would fail against columns that do not exist.
+
+### Done
+
+Added `entrypoint.sh` at the project root, beside `Caddyfile`, and pointed the
+image `CMD` at it. It runs `migrate --force --isolated` and then execs
+FrankenPHP.
+
+`--isolated` matters because Vercel runs the entrypoint on every cold start, not
+once per deployment, and instances can start together. It takes an atomic cache
+lock so one instance migrates while the others move on. The lock lives in
+`cache_locks`, which is shared between instances now that the cache is on the
+database rather than the filesystem. On a database with no migrations table yet
+there is no `cache_locks` to lock against, so the script falls back to a plain
+`migrate --force`.
+
+A failed migration stops the instance rather than serving code against a schema
+that does not match it. The error reaches the Vercel runtime logs through
+`LOG_CHANNEL=stderr`.
+
+Two tests guard the wiring: that the Dockerfile starts through the entrypoint and
+the entrypoint still migrates, and that the script has no carriage returns, since
+a CRLF shebang makes the container fail to start. `.gitattributes` already sets
+`* text=auto eol=lf`, so that second one is belt and braces.
+
+### Still manual
+
+Migrations run automatically now; seed content does not. The species trivia lives
+in `TreeReferenceSeeder` and has only ever run locally. Either run
+`php artisan db:seed --class=TreeReferenceSeeder` against production, or have
+forestry staff enter the trivia through the Species pages in the admin, which is
+where it will be maintained anyway. Do not run a bare `db:seed` there: the full
+`DatabaseSeeder` also runs `UserSeeder`, which creates the test accounts.
+
 ## 2026-12-01 — Record actions, notes wording, and demo content
 
 ### Done

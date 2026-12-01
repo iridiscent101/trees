@@ -10,6 +10,30 @@ class DeploymentReadinessTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
+    public function test_the_container_entrypoint_migrates_before_serving_requests(): void
+    {
+        $entrypoint = file_get_contents(base_path('entrypoint.sh'));
+        $dockerfile = file_get_contents(base_path('Dockerfile.vercel'));
+
+        $this->assertStringContainsString('migrate --force --isolated', $entrypoint);
+        $this->assertStringContainsString('exec frankenphp run', $entrypoint);
+        $this->assertStringContainsString('entrypoint.sh', $dockerfile);
+        $this->assertStringNotContainsString(
+            'CMD ["frankenphp"',
+            $dockerfile,
+            'The image must start through the entrypoint so migrations run on deploy.',
+        );
+    }
+
+    public function test_the_container_entrypoint_uses_unix_line_endings(): void
+    {
+        $this->assertStringNotContainsString(
+            "\r",
+            file_get_contents(base_path('entrypoint.sh')),
+            'A carriage return makes the shebang unusable and the container will not start.',
+        );
+    }
+
     public function test_deployment_check_rejects_non_production_configuration(): void
     {
         $this->artisan('app:deployment-check')

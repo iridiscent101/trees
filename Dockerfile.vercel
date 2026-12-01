@@ -21,6 +21,8 @@ FROM php
 
 COPY --from=assets /app /app
 COPY Caddyfile /etc/caddy/Caddyfile
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
 
 ENV PORT=80
 ENV LOG_CHANNEL=stderr
@@ -33,4 +35,4 @@ ENV VIEW_COMPILED_PATH=/tmp/views
 ENV SESSION_DRIVER=database
 ENV CACHE_STORE=database
 
-CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
+CMD ["/usr/local/bin/entrypoint.sh"]
