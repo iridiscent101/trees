@@ -15,7 +15,7 @@ class Species extends Model
 
     protected $table = 'species';
 
-    protected $fillable = ['common_name', 'scientific_name', 'family_name', 'local_name', 'classification', 'conservation_status', 'origin', 'typical_lifespan', 'description', 'educational_value', 'is_active'];
+    protected $fillable = ['common_name', 'scientific_name', 'family_name', 'local_name', 'traditional_name', 'classification', 'conservation_status', 'origin', 'typical_lifespan', 'description', 'educational_value', 'wildlife_supported', 'environmental_benefits', 'is_active'];
 
     public function getActivitylogOptions(): LogOptions
     {

@@ -21,7 +21,6 @@
                 <th>Campus Area</th>
                 <th>Location</th>
                 <th>Coordinates</th>
-                <th>Height</th>
                 <th>Condition</th>
                 <th>Verification</th>
             </tr>
@@ -34,12 +33,11 @@
                     <td>{{ $tree->campusArea?->name }}</td>
                     <td>{{ $tree->descriptive_location }}</td>
                     <td class="nowrap">{{ $tree->latitude }}, {{ $tree->longitude }}</td>
-                    <td class="nowrap">{{ $tree->estimated_height_m ? $tree->estimated_height_m.' m' : '—' }}</td>
                     <td>{{ Illuminate\Support\Str::headline($tree->current_condition->value) }}</td>
                     <td>{{ Illuminate\Support\Str::headline($tree->verification_status->value) }}</td>
                 </tr>
             @empty
-                <tr><td class="empty-row" colspan="8">No records match the current filters.</td></tr>
+                <tr><td class="empty-row" colspan="7">No records match the current filters.</td></tr>
             @endforelse
         </tbody>
     </table>

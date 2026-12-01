@@ -38,9 +38,6 @@
                     <div><dt>Campus area</dt><dd>{{ $tree->campusArea->name }}</dd></div>
                     <div><dt>Location</dt><dd>{{ $tree->descriptive_location }}</dd></div>
                     @if ($tree->nearby_landmark)<div><dt>Nearby landmark</dt><dd>{{ $tree->nearby_landmark }}</dd></div>@endif
-                    @if ($tree->estimated_height_m)<div><dt>Estimated height</dt><dd>{{ $tree->estimated_height_m }} m</dd></div>@endif
-                    @if ($tree->trunk_diameter_cm)<div><dt>Trunk diameter</dt><dd>{{ $tree->trunk_diameter_cm }} cm</dd></div>@endif
-                    @if ($tree->estimated_age_years)<div><dt>Estimated age</dt><dd>{{ $tree->estimated_age_years }} years</dd></div>@endif
                 </dl>
 
                 <div class="profile-actions" aria-label="Tree profile actions">
@@ -55,6 +52,16 @@
 
         <div class="profile-details-grid">
             <section class="profile-panel"><h2>About this species</h2><p>{{ $tree->species->description ?: 'A detailed species description has not yet been added.' }}</p></section>
+            @if ($tree->species->traditional_name || $tree->species->wildlife_supported || $tree->species->environmental_benefits)
+                <section class="profile-panel">
+                    <h2>Tree trivia</h2>
+                    <dl class="profile-facts">
+                        @if ($tree->species->traditional_name)<div><dt>Known to elders as</dt><dd>{{ $tree->species->traditional_name }}</dd></div>@endif
+                        @if ($tree->species->wildlife_supported)<div><dt>Wildlife it supports</dt><dd>{{ $tree->species->wildlife_supported }}</dd></div>@endif
+                        @if ($tree->species->environmental_benefits)<div><dt>Benefits to the surroundings</dt><dd>{{ $tree->species->environmental_benefits }}</dd></div>@endif
+                    </dl>
+                </section>
+            @endif
             <section class="profile-panel"><h2>Inventory notes</h2><p>{{ $tree->public_notes ?: 'No additional public notes are available for this tree.' }}</p><small>Verified {{ optional($tree->verified_at)->format('F j, Y') ?: 'for public display' }}</small></section>
             @if ($tree->monitorings->isNotEmpty())
                 <section class="profile-panel">

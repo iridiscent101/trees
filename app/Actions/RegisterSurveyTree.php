@@ -2,8 +2,8 @@
 
 namespace App\Actions;
 
-use App\Enums\TreeStatus;
 use App\Enums\SurveyReviewStatus;
+use App\Enums\TreeStatus;
 use App\Enums\VerificationStatus;
 use App\Models\Tree;
 use App\Models\TreePhoto;
@@ -43,9 +43,6 @@ class RegisterSurveyTree
                 'nearby_landmark' => $data['nearby_landmark'] ?? null,
                 'latitude' => $lockedPoint->latitude,
                 'longitude' => $lockedPoint->longitude,
-                'trunk_diameter_cm' => $data['trunk_diameter_cm'] ?? null,
-                'estimated_height_m' => $data['estimated_height_m'] ?? $lockedPoint->height_m,
-                'estimated_age_years' => $data['estimated_age_years'] ?? null,
                 'current_condition' => $data['current_condition'],
                 'status' => TreeStatus::Existing,
                 'verification_status' => VerificationStatus::Verified,

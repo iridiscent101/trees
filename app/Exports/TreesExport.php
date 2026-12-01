@@ -22,7 +22,7 @@ class TreesExport implements FromQuery, ShouldAutoSize, WithHeadings, WithMappin
     /** @return array<int, string> */
     public function headings(): array
     {
-        return ['Tree ID', 'Common Name', 'Scientific Name', 'Campus Area', 'Location', 'Landmark', 'Latitude', 'Longitude', 'Height (m)', 'Diameter (cm)', 'Condition', 'Status', 'Verification', 'Updated'];
+        return ['Tree ID', 'Common Name', 'Scientific Name', 'Campus Area', 'Location', 'Landmark', 'Latitude', 'Longitude', 'Condition', 'Status', 'Verification', 'Updated'];
     }
 
     /** @return array<int, bool|float|int|string|null> */
@@ -38,8 +38,6 @@ class TreesExport implements FromQuery, ShouldAutoSize, WithHeadings, WithMappin
             SpreadsheetCell::text($row->nearby_landmark),
             $row->latitude,
             $row->longitude,
-            $row->estimated_height_m,
-            $row->trunk_diameter_cm,
             $row->current_condition->value,
             $row->status->value,
             $row->verification_status->value,

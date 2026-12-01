@@ -14,6 +14,7 @@ use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -27,7 +28,7 @@ class TreesTable
         return $table
             ->defaultSort('tree_code')
             ->columns([
-                TextColumn::make('tree_code')->label('Tree ID')->searchable()->sortable()->copyable()->weight('semibold'),
+                TextColumn::make('tree_code')->label('Tree ID')->searchable()->sortable()->copyable()->weight('semibold')->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('species.common_name')->label('Tree')->description(fn ($record): string => $record->species->scientific_name)->searchable(['common_name', 'scientific_name'])->sortable(),
                 TextColumn::make('campusArea.name')->label('Campus area')->searchable()->sortable(),
                 TextColumn::make('descriptive_location')->label('Location')->searchable()->limit(32)->tooltip(fn ($state): string => $state),
@@ -38,7 +39,11 @@ class TreesTable
                     VerificationStatus::Verified => 'success', VerificationStatus::Pending => 'warning', VerificationStatus::NeedsCorrection => 'info', VerificationStatus::Rejected => 'danger',
                 })->sortable(),
                 TextColumn::make('status')->badge()->sortable(),
-                IconColumn::make('is_featured')->label('Featured')->boolean()->alignCenter()->toggleable(),
+                IconColumn::make('is_featured')->label('Featured')->boolean()
+                    ->trueIcon(Heroicon::OutlinedCheckCircle)->falseIcon(Heroicon::OutlinedMinusCircle)
+                    ->trueColor('success')->falseColor('gray')
+                    ->tooltip(fn (bool $state): string => $state ? 'Shown on the public homepage' : 'Not shown on the public homepage')
+                    ->alignCenter()->toggleable(),
                 TextColumn::make('updated_at')->label('Updated')->since()->dateTimeTooltip()->sortable()->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('deleted_at')->label('Archived')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])

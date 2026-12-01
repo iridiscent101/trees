@@ -21,6 +21,7 @@ class SpeciesForm
                 ->schema([
                     TextInput::make('common_name')->label('Common name')->required()->maxLength(255),
                     TextInput::make('local_name')->label('Local name')->maxLength(255),
+                    TextInput::make('traditional_name')->label('Traditional name')->helperText('The older term elders use for this tree.')->maxLength(255),
                     TextInput::make('scientific_name')->label('Scientific name')->required()->maxLength(255)->unique(ignoreRecord: true),
                     TextInput::make('family_name')->label('Family name')->required()->maxLength(255),
                     TextInput::make('classification')->maxLength(255),
@@ -33,6 +34,8 @@ class SpeciesForm
                     TextInput::make('typical_lifespan')->label('Typical lifespan')->placeholder('e.g. 80–100 years')->maxLength(255),
                     Textarea::make('description')->rows(5)->columnSpanFull(),
                     Textarea::make('educational_value')->label('Educational value')->rows(4)->columnSpanFull(),
+                    Textarea::make('wildlife_supported')->label('Wildlife it supports')->helperText('Animals that nest in, feed on, or shelter in this tree.')->rows(3)->columnSpanFull(),
+                    Textarea::make('environmental_benefits')->label('Benefits to the surroundings')->helperText('How this tree improves the area around it.')->rows(3)->columnSpanFull(),
                     Toggle::make('is_active')->label('Available for tree registration')->default(true)->required()->columnSpanFull(),
                 ]),
         ]);
