@@ -63,10 +63,11 @@ project. Do not use it.
 - **A `vercel.app` alias is fragile for printed labels.** It embeds the project
   name and scope hash, so renaming the project or moving scopes breaks every
   printed code. A custom domain is worth attaching before any bulk printing.
-- **8 orphaned SVG files** in `storage/app/private/tree-qr-codes/`: seven
-  `*-v2.svg` from 2026-08-25 and `T-0008-public-qr.svg` from 2026-11-06. Nothing
-  in the database references them and they encode the old, wrong URLs. Left in
-  place pending a decision; safe to delete.
+- ~~8 orphaned SVG files in `storage/app/private/tree-qr-codes/`.~~ Deleted
+  2026-12-01. They were seven `*-v2.svg` from 2026-08-25 plus
+  `T-0008-public-qr.svg` from 2026-11-06, referenced by no database row and no
+  code, and they encoded the old wrong URLs. The directory now holds exactly the
+  8 files the `tree_qr_codes` rows point at, all verified present.
 
 ### Next
 
