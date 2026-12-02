@@ -2,8 +2,8 @@
 
 namespace Tests\Unit;
 
-use App\Exports\TreeSurveyPointsExport;
 use App\Exports\TreesExport;
+use App\Exports\TreeSurveyPointsExport;
 use App\Models\CampusArea;
 use App\Models\Species;
 use App\Models\Tree;
@@ -29,8 +29,6 @@ class ReportPackageIntegrationTest extends MockeryTestCase
             'descriptive_location' => '=Unsafe location',
             'latitude' => 16.6,
             'longitude' => 121.6,
-            'estimated_height_m' => 12.5,
-            'trunk_diameter_cm' => 30,
             'current_condition' => 'healthy',
             'status' => 'existing',
             'verification_status' => 'verified',
@@ -49,8 +47,8 @@ class ReportPackageIntegrationTest extends MockeryTestCase
         $this->assertSame('T-0001', $row[0]);
         $this->assertSame('Narra', $row[1]);
         $this->assertSame("'=Unsafe location", $row[4]);
-        $this->assertSame('healthy', $row[10]);
-        $this->assertCount(14, $export->headings());
+        $this->assertSame('healthy', $row[8]);
+        $this->assertCount(12, $export->headings());
     }
 
     public function test_survey_export_maps_review_fields(): void

@@ -44,7 +44,6 @@ class SurveyPointActions
                 'coordinate_status' => ucfirst($record->coordinate_status),
                 'survey_latitude' => $record->latitude,
                 'survey_longitude' => $record->longitude,
-                'estimated_height_m' => $record->height_m,
                 'campus_area_id' => $record->campus_area_id,
                 'species_id' => Species::query()->where('common_name', $record->approved_species_name)->value('id'),
                 'descriptive_location' => 'Survey coordinate E '.$record->easting.' / N '.$record->northing,
@@ -79,9 +78,6 @@ class SurveyPointActions
                     ->columns(3)
                     ->schema([
                         Select::make('current_condition')->label('Current condition')->options(TreeCondition::class)->required()->native(false),
-                        TextInput::make('estimated_height_m')->label('Estimated height')->numeric()->minValue(0)->maxValue(9999)->suffix('m'),
-                        TextInput::make('trunk_diameter_cm')->label('Trunk diameter')->numeric()->minValue(0)->maxValue(99999)->suffix('cm'),
-                        TextInput::make('estimated_age_years')->label('Estimated age')->integer()->minValue(0)->maxValue(2000)->suffix('years'),
                         FileUpload::make('photo')->label('Primary tree photo')->image()->disk('public')->directory('trees')->visibility('public')->columnSpan(2),
                     ]),
                 Section::make('Notes')

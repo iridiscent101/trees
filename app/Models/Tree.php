@@ -19,7 +19,7 @@ class Tree extends Model
 {
     use HasFactory, LogsActivity, SoftDeletes;
 
-    protected $fillable = ['tree_code', 'species_id', 'campus_area_id', 'descriptive_location', 'nearby_landmark', 'latitude', 'longitude', 'trunk_diameter_cm', 'estimated_height_m', 'estimated_age_years', 'date_planted', 'current_condition', 'status', 'verification_status', 'public_notes', 'internal_remarks', 'is_featured', 'recorded_by', 'verified_by', 'verified_at', 'published_at'];
+    protected $fillable = ['tree_code', 'species_id', 'campus_area_id', 'descriptive_location', 'nearby_landmark', 'latitude', 'longitude', 'date_planted', 'current_condition', 'status', 'verification_status', 'public_notes', 'internal_remarks', 'is_featured', 'recorded_by', 'verified_by', 'verified_at', 'published_at'];
 
     protected static function booted(): void
     {
@@ -42,8 +42,8 @@ class Tree extends Model
     protected function casts(): array
     {
         return [
-            'latitude' => 'decimal:7', 'longitude' => 'decimal:7', 'trunk_diameter_cm' => 'decimal:2',
-            'estimated_height_m' => 'decimal:2', 'date_planted' => 'date', 'current_condition' => TreeCondition::class,
+            'latitude' => 'decimal:7', 'longitude' => 'decimal:7',
+            'date_planted' => 'date', 'current_condition' => TreeCondition::class,
             'status' => TreeStatus::class, 'verification_status' => VerificationStatus::class, 'is_featured' => 'boolean',
             'verified_at' => 'datetime', 'published_at' => 'datetime',
         ];

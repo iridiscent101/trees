@@ -56,6 +56,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Public Site URL
+    |--------------------------------------------------------------------------
+    |
+    | The canonical public address printed into tree QR codes. It is kept
+    | separate from the application URL so local or proxied hosts never
+    | leak into printed codes. When this is empty, App\Support\PublicSiteUrl
+    | falls back to the application URL.
+    |
+    */
+
+    'public_url' => env('PUBLIC_SITE_URL'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Timezone
     |--------------------------------------------------------------------------
     |

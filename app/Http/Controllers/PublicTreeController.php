@@ -9,8 +9,8 @@ use App\Models\CampusArea;
 use App\Models\Tree;
 use App\Models\TreeSurveyPoint;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
@@ -73,7 +73,6 @@ class PublicTreeController extends Controller
                     'area' => $tree->campusArea->name,
                     'location_label' => $locationLabel,
                     'condition' => $tree->current_condition->value,
-                    'height_m' => $tree->estimated_height_m !== null ? (float) $tree->estimated_height_m : null,
                     'photo_url' => $photo ? Storage::disk($photo->disk)->url($photo->path) : null,
                     'action_url' => route('trees.show', $tree->tree_code),
                     'sort_timestamp' => $tree->published_at?->getTimestamp() ?? $tree->created_at->getTimestamp(),

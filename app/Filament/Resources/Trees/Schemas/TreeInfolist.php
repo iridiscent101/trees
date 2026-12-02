@@ -25,9 +25,6 @@ class TreeInfolist
             Section::make('Condition and measurements')->columns(4)->schema([
                 TextEntry::make('current_condition')->label('Condition')->badge(),
                 TextEntry::make('status')->badge(),
-                TextEntry::make('trunk_diameter_cm')->label('Trunk diameter')->suffix(' cm')->placeholder('Not measured'),
-                TextEntry::make('estimated_height_m')->label('Estimated height')->suffix(' m')->placeholder('Not measured'),
-                TextEntry::make('estimated_age_years')->label('Estimated age')->suffix(' years')->placeholder('Not estimated'),
                 TextEntry::make('date_planted')->label('Date planted')->date()->placeholder('Unknown'),
                 IconEntry::make('is_featured')->label('Featured')->boolean(),
             ]),
@@ -35,10 +32,13 @@ class TreeInfolist
                 TextEntry::make('latitude')->placeholder('Not recorded')->copyable(),
                 TextEntry::make('longitude')->placeholder('Not recorded')->copyable(),
             ]),
-            Section::make('Notes')->columns(2)->schema([
-                TextEntry::make('public_notes')->label('Public notes')->placeholder('No public notes')->columnSpanFull(),
-                TextEntry::make('internal_remarks')->label('Internal remarks')->placeholder('No internal remarks')->columnSpanFull(),
-            ]),
+            Section::make('Notes')
+                ->description('Public notes appear on the public tree profile. Internal remarks stay inside the admin panel.')
+                ->columns(2)
+                ->schema([
+                    TextEntry::make('public_notes')->label('Public notes (shown on the public page)')->placeholder('No public notes')->columnSpanFull(),
+                    TextEntry::make('internal_remarks')->label('Internal remarks (staff only)')->placeholder('No internal remarks')->columnSpanFull(),
+                ]),
             Section::make('Verification')->columns(3)->schema([
                 TextEntry::make('verification_status')->label('Status')->badge(),
                 TextEntry::make('verifier.name')->label('Verified by')->placeholder('Not assigned'),

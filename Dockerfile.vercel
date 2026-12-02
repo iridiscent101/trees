@@ -21,9 +21,18 @@ FROM php
 
 COPY --from=assets /app /app
 COPY Caddyfile /etc/caddy/Caddyfile
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
 
 ENV PORT=80
 ENV LOG_CHANNEL=stderr
 ENV VIEW_COMPILED_PATH=/tmp/views
 
-CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
+# Each deployed instance gets its own ephemeral filesystem, so file-backed
+# sessions and cache entries are invisible to the instance serving the next
+# request. That logs users out mid-session and makes Livewire requests fail.
+# Both tables ship in the base migrations.
+ENV SESSION_DRIVER=database
+ENV CACHE_STORE=database
+
+CMD ["/usr/local/bin/entrypoint.sh"]

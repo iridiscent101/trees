@@ -57,21 +57,19 @@ class TreeForm
                     'xl' => 3,
                 ])
                 ->schema([
-                    TextInput::make('trunk_diameter_cm')->label('Trunk diameter')->numeric()->minValue(0)->maxValue(99999)->suffix('cm'),
-                    TextInput::make('estimated_height_m')->label('Estimated height')->numeric()->minValue(0)->maxValue(9999)->suffix('m'),
-                    TextInput::make('estimated_age_years')->label('Estimated age')->integer()->minValue(0)->maxValue(2000)->suffix('years'),
                     DatePicker::make('date_planted')->label('Date planted')->maxDate(now()),
                     Select::make('current_condition')->label('Current condition')->options(TreeCondition::class)->default(TreeCondition::Healthy)->required()->native(false),
                     Select::make('status')->options(TreeStatus::class)->default(TreeStatus::Existing)->required()->native(false),
                 ]),
-            Section::make('Record notes')
+            Section::make('Notes')
+                ->description('Public notes appear on the public tree profile. Internal remarks stay inside the admin panel.')
                 ->columns([
                     'default' => 1,
                     'md' => 2,
                 ])
                 ->schema([
-                    Textarea::make('public_notes')->label('Public notes')->helperText('May appear on the public tree profile after verification.')->rows(4),
-                    Textarea::make('internal_remarks')->label('Internal remarks')->helperText('Visible only to authorized users.')->rows(4),
+                    Textarea::make('public_notes')->label('Public notes')->helperText('Shown on the public tree profile once the record is verified.')->rows(4),
+                    Textarea::make('internal_remarks')->label('Internal remarks')->helperText('Staff only. Never shown on the public site.')->rows(4),
                     Toggle::make('is_featured')->label('Feature on public homepage')->default(false)->columnSpanFull(),
                     Hidden::make('recorded_by')->default(fn () => auth()->id()),
                 ]),
